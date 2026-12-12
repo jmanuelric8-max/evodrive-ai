@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EvoDrive AI — Genetic Neuroevolution Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="evo-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="evo-glyph" aria-hidden="true">AI</span>
+        <div>
+          <h1>EVODRIVE AI</h1>
+          <p>Redes Neuronales + Evolución Genética Autónomamente</p>
+        </div>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="stat">
+          <span>Generación</span>
+          <strong id="stat-gen">1</strong>
+        </div>
+        <div class="stat">
+          <span>Autos Vivos</span>
+          <strong id="stat-alive">40/40</strong>
+        </div>
+        <div class="stat">
+          <span>Mejor Score</span>
+          <strong id="stat-best" class="accent-text">0</strong>
+        </div>
+        <div class="stat">
+          <span>Vueltas Líder</span>
+          <strong id="stat-laps">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controles de simulación y modos -->
+    <section class="card controls-bar" aria-label="Controles de entrenamiento y juego">
+      <div class="ctrl-group">
+        <label for="track-select">Circuito</label>
+        <select id="track-select" class="ctrl-select">
+          <option value="technical">Circuito Técnico (Curvas S)</option>
+          <option value="oval">Óvalo de Alta Velocidad</option>
+          <option value="gp">Gran Premio Urbano</option>
+          <option value="custom" disabled>Circuito Personalizado</option>
+        </select>
+
+        <label for="speed-select">Velocidad</label>
+        <select id="speed-select" class="ctrl-select">
+          <option value="1">1x (Normal)</option>
+          <option value="3" selected>3x (Rápido)</option>
+          <option value="6">6x (Turbo)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <button id="btn-draw-mode" class="btn btn-secondary" type="button">Diseñar Pista</button>
+        <button id="btn-human-mode" class="hud-btn" type="button" aria-pressed="false">Conducir Tú: OFF</button>
+        <button id="btn-next-gen" class="btn btn-primary" type="button">Siguiente Gen</button>
+        <button id="btn-save-brain" class="btn btn-secondary" type="button">Guardar IA</button>
+        <button id="btn-load-brain" class="btn btn-secondary" type="button">Cargar IA</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button">Reiniciar</button>
+      </div>
+    </section>
+
+    <!-- Banner interactivo de diseño -->
+    <div id="draw-banner" class="draw-banner hidden" aria-live="polite">
+      <span>Haz clic en el lienzo para colocar curvas (mínimo 5 puntos).</span>
+      <button id="btn-finish-track" class="btn btn-primary btn-sm" type="button">Cerrar y Entrenar</button>
+      <button id="btn-cancel-track" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+    </div>
+
+    <!-- Área Principal: Pista + Cerebro Neuronal -->
+    <main class="main-grid">
+      <section class="card track-card" aria-label="Pista de entrenamiento">
+        <div class="card-head">
+          <h2>Pista en Tiempo Real (40 Agentes + Jugador)</h2>
+          <span id="status-msg" class="status-pill">Generación 1 explorando...</span>
+        </div>
+        <div class="track-wrap">
+          <canvas id="track-canvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="side-col">
+        <section class="card brain-card" aria-label="Red neuronal del auto líder">
+          <div class="card-head">
+            <h2>Cerebro del Líder (5 → 6 → 4)</h2>
+            <span class="mini-note">En vivo</span>
+          </div>
+          <canvas id="brain-canvas" width="320" height="230"></canvas>
+          <p class="brain-legend">
+            Izq: 5 Sensores Láser · Centro: Capa Oculta · Der: Acelerar / Izq / Der / Freno
+          </p>
+        </section>
+
+        <section class="card chart-card" aria-label="Gráfica de aprendizaje">
+          <div class="card-head">
+            <h2>Curva de Aprendizaje</h2>
+            <span class="mini-note">Score máximo por generación</span>
+          </div>
+          <canvas id="chart-canvas" width="320" height="145"></canvas>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
